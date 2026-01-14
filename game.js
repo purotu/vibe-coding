@@ -1,10 +1,13 @@
 let x = 200, y = 200;
 let cx = 100, cy = 100;
 let score = 0;
+let coinSound;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
   textSize(18);
+  // Load coin sound
+  coinSound = loadSound('assets/coin.mp3');
 }
 
 function windowResized() {
@@ -39,6 +42,9 @@ function draw() {
     score++;
     cx = random(20, width - 20);
     cy = random(20, height - 20);
+    if (coinSound && coinSound.isLoaded()) {
+      coinSound.play();
+    }
   }
 
   fill(0);
